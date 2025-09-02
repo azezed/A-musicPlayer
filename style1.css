@@ -1,0 +1,783 @@
+body{
+    display:flex;
+    margin: 0px;    
+    height: 100vh;
+    width:100vw;   
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(255,255,255);
+    color: rgb(51, 51, 51);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400; 
+    position: relative;
+
+    
+}
+:root {
+  --main-color: #3498db;
+  --padding: 1rem;
+  --topBarHeight:  44px;
+}
+.sideBAR{
+    display: flex;
+    flex-direction: column;
+        background-color: rgb(249,249,249);
+       border-right: 1px solid rgb(214, 214, 214); 
+}
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    flex: 1;     
+
+    
+    min-width: 220px;
+    max-width: 220px;
+     
+    height:auto;
+
+    padding-left: 26px;
+     padding-right: 26px;
+}
+.logo{
+    width: auto;
+    height: 44px;
+    font-size: 29px;
+    font-weight: 600; 
+    padding-top:11px;
+    box-sizing: border-box;
+    margin-bottom: 18px; 
+    display: flex;
+    align-items: center;
+    letter-spacing: -1.4px;   /* adds space evenly (tracking) */
+    font-kerning: normal;  /* auto, normal, none */
+}
+.logo i{
+     margin-left: 5px;
+    margin-right: 6px;
+     padding-top: 4px;
+    font-size: 21px;
+}
+.searchBar{
+    display: flex;
+    flex-direction: row;
+    width:100%;
+    height: 30px;
+    background-color: rgb(255, 255, 255);
+    border: none;
+    overflow: visible;
+        border:  1px solid rgb(189, 189, 189);
+    border-radius: 6px;
+    
+    
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+}
+.searchBar:focus-within {
+    display: flex;
+    flex-direction: row;
+    width:100%;
+    height: 30px;
+     background-color: rgb(255, 255, 255);
+    border: none;
+    overflow: visible;
+        border:  3px solid rgb(235, 103, 121);
+    border-radius: 5px;
+    
+    align-items: center;
+    
+}
+.searchIcon{
+    position:absolute;
+    width: 20px;
+    height: 20px;
+    left: 6.5px;
+    margin-left: 6px;
+    margin-right: 6px;
+    align-self: center;
+    fill: rgb(255, 68, 68);
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(184, 98, 98, 0);
+    color:rgb(235, 103, 121)
+} 
+.s2{
+    position:absolute;
+    width: 12px;
+    height: 12px;
+    right: 2px;
+    margin-left: 16px;
+    margin-right: 6px;
+    align-self: center;
+    fill: rgb(255, 68, 68);
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(126, 126, 126);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     font-size: 9px;
+     color:white;
+}    
+.searchBar input{
+    width:100%;
+    height: 100%;
+     padding:4px 4px 2px 34px;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0);
+    border: 1px solid rgba(145, 140, 140, 0);
+     
+     
+ 
+}
+.searchBar input:focus {
+ 
+ 
+   outline: none;  
+}
+
+.nav{
+    height: auto;
+    width: auto;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column; 
+    gap: 4px;
+    
+
+}
+.navItem{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+     row-gap: 6px;
+    font-size: 15px;
+    height: 30px;
+      font-weight: 1;
+
+    cursor: pointer;
+    color: rgb(66, 66, 66);
+    
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0);
+
+}
+
+.navItem svg{
+  width: 20px;   
+  height: 20px;
+  fill:  rgb(201, 55, 75); 
+  margin-right: 10px;
+  
+     
+}
+.activeNav{
+    font-weight: 500;
+    background-color: rgb(230, 229, 229);
+}
+.profileArea{
+    height: 70px;
+    border-top: 1px solid rgb(214, 214, 214);
+    display: flex;
+    flex-direction: row;  
+    padding-top: 1px;
+    padding-bottom: 10px;
+    padding-left: 22px;
+     padding-right: 22px;
+     align-items: center;
+     justify-content: center;
+     
+}
+.navItemprofilePic{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius:50%;
+   
+    box-shadow: inset 0px 0px 7px rgba(0, 0, 0, 0.24);
+    background: rgb(255, 255, 255);
+    overflow: hidden;
+    cursor: pointer;
+ 
+    padding:0px;
+    align-items: center;
+     justify-content: center;
+     background-image:url(profiles/album6.jpg);
+        background-size: cover;
+ 
+}
+
+ 
+ 
+ 
+.navItemprofile{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+     
+    font-size: 15px;
+    height: 30px;
+    font-weight: 1;
+    width: 100%;
+    cursor: pointer;
+    color: rgb(66, 66, 66);
+    
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(255, 7, 7, 0);
+}
+
+.main{
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: 100vh;
+    overflow: hidden;
+    flex:1;
+    
+}   
+.topBar{
+     
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; 
+    align-items: center;    
+    height:     40px;  
+    width: auto;
+    border-bottom: 1px solid rgb(221, 221, 221);
+     
+    background-color:transparent;
+    padding: 9px;
+}
+.songControls{
+    width: auto;
+    height: auto;
+    border: 1px solid rgba(189, 189, 189, 0);
+    display: flex;
+    flex-direction: row;
+   align-items: center;
+    box-sizing: border-box;
+}
+.songPlayback{
+    width:350px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+      justify-content: center; 
+    gap: 2px;
+    margin: 0px 0px 0px 0px;
+}
+.controlButton{
+    width: 30px;
+    height: 30px;
+    color: rgb(110, 110, 110);
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    border: 1px solid rgba(189, 189, 189, 0);
+}
+.play{
+    font-size: 20px;
+}
+.pause{
+    font-size: 20px;
+}
+.pressed{
+    color: rgb(202, 202, 202);
+}
+.hiddenButton{
+    display: none;
+}
+.songInfo{
+    height: 30;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border: 1px solid #acacac;
+    border-radius: 3px;
+   
+    width: auto;
+    
+}
+ 
+.songCover{
+    width: 45px;
+    height: 45px;
+    background-color: rgb(204, 204, 204);
+     border: none; 
+     box-sizing: border-box;
+     
+}
+.songCover img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.sideBorder{
+    width:1px;
+    background-color: #acacac;
+    height:45px;
+}
+.songDetails{
+    height:45px;
+    width: 600px;
+    display: flex;
+    flex-direction: column;
+    
+    
+     
+    background-color:transparent;
+     
+    border:none;
+   
+     
+}
+
+.songName{
+    display: flex;
+    font-size: 13px;
+    font-weight: 600; 
+    align-items: center;
+    justify-content: center;
+    background-color:transparent;
+    color: rgb(46, 46, 46);
+
+}
+.songArtist{
+    display: flex;
+    font-size: 11px;
+    font-weight: 600; 
+    align-items: center;
+    padding: 0px;
+    margin:0px;
+    justify-content: center;
+        background-color: rgba(23, 31, 139, 0);
+    color: rgb(97, 97, 97);
+ 
+}
+.divider{
+    position:relative;
+    display: flex;
+    width:100%;
+    font-size: 13px;
+    background-color: rgba(0, 255, 179, 0);
+    height:130px;
+    flex:1;
+     
+}
+.currentTime{
+    position: absolute;
+    font-size: 11px;
+    color: rgb(97, 97, 97);
+  
+    margin-left: 10px;
+    left: 0;
+    top:-20px;
+
+}
+.totalTime{
+    position: absolute;
+    font-size: 11px;
+    color: rgb(97, 97, 97);
+    margin-right: 10px;
+     
+    right: 0;
+    top:-20px;
+
+}
+.progressBar{
+    width: auto;
+    height: 3.5px;
+    background-color: rgb(228, 228, 228);
+    
+    position: relative;
+    cursor:pointer;
+}
+.progressFill {
+  height: 100%;
+  width: 0%;
+  background: #acacac;
+   
+}
+.progressHead {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);  
+  width: 5px;
+  height: 12px;
+  background: #b4b4b4;
+  border-radius: 4px;
+  border: 1px solid #ffffff;
+  cursor: pointer;  
+}
+
+.volume{
+    display: flex;
+    flex-direction: row;
+    width:auto;
+    height: 30px;
+    gap:3px;
+    justify-content: space-evenly;
+    
+}
+.volumeButton{
+    color: rgb(34, 34, 34)
+}
+.volumeBar{
+    position: relative;
+    width: 120px;
+    height: 4px;
+    background-color: rgb(212, 212, 212);
+    align-self: center;
+    border-radius: 5px;
+}
+.volumeLevel{
+    position: absolute;
+     
+    left: 0%;
+     width: 100%;
+    height: 4px;
+    background-color: rgb(136, 136, 136);
+    border-radius: 5px;
+}  
+
+.volumeHead{
+    position: absolute;
+ 
+    left: 100%;
+   transform: translateY(-4px);
+     width: 10px;
+    height: 10px;
+    border-radius: 2000px;
+    background-color: rgb(255, 255, 255);
+    border: 1px solid grey;
+
+}
+.signin{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 30px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(236, 69, 92);
+    color: white;
+    cursor: pointer;
+    gap:10px;
+    
+} 
+.content{
+    height:100vh;
+    width:100%;
+    flex: 1;
+     
+     
+    background-color: #000000;
+
+    overflow: scroll;
+    overflow-x: hidden;  
+    overflow-y: scroll; 
+    
+}
+.AlbumSelector{
+     display: flex;
+    height: 100%;
+     
+    width: auto;
+    border-bottom: 4px solid rgba(255, 0, 0, 0);
+    padding: 40px 40px  50px  40px ;
+    background-color: #ffffff;
+     overflow: hidden;
+    gap: 16px;
+    
+    
+     
+}
+.AlbumSectionMaster{
+    display: flex;
+    flex-direction: column;     
+    height: 100%;
+    flex: 1;
+     
+    width: auto;
+   
+    padding: 40px 40px  40px  40px ;
+    background-color: #ffffff;
+    
+    
+
+}
+.hidden{
+    display:none;
+}
+.AlbumSectionTop{
+    height:auto;
+    width:100%;
+    background-color: #ffffff;
+    padding-bottom:30px;
+    display: flex;
+    flex-direction: row;
+}
+.AlbumContainer{
+    display: flex; 
+    flex-direction: column;
+    border: 1px solid rgba(128, 128, 128, 0);
+    height: 240px;
+    cursor: pointer;
+}
+.AlbumContainer:hover .albumCoverBig{
+    border: 1px solid rgba(255, 0, 0, 0.404);
+    box-shadow: inset 1px 1px 6px;
+    cursor: pointer;
+}
+.AlbumContainerText{
+    background-color: #ffffff00;
+}
+.AlbumCoverBig{
+    flex-shrink: 0;
+    flex-grow: 0;
+    aspect-ratio: 1 / 1;
+
+    height: 240px;
+    width: 240px;
+    background-color: rgb(255, 0, 0);
+    border-radius: 8px;
+    
+    background-size: cover;     
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+ 
+.AlbumInfoMain{
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    padding-bottom: 0px;
+    padding-top: 10px;
+    height: auto;
+    width: 100%;
+    background-color: rgb(255, 255, 255);
+    gap:1px; 
+}
+.album-title {
+      font-size: 29px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 0px;
+      margin-top:0px;
+       
+    }
+
+    .explicit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      width: 8px;
+      height: 18px;
+      background: #838383;
+      color: #ffffff;
+      border-radius: 3px;
+      padding: 2px 6px;
+      border: 1px solid rgb(117, 117, 117);
+      margin-bottom: 6px;
+      vertical-align: middle;
+    }
+
+    .album-artists {
+      font-size: 24px;
+      font-weight: 500;
+      color: #c00; /* red text */
+      margin-bottom: 8px;
+    }
+
+    .album-meta {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #818181;
+      margin-bottom: 16px;
+    }
+
+    .album-description {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #979797;
+    }
+
+    .more {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+
+
+
+
+.AlbumControls{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+     align-items: flex-end; 
+    height:50px;  
+    background-color:rgb(255, 255, 255);
+    flex: 1;
+    
+}
+.AlbumControls button{
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 28px  ;
+    border: none;
+    border-radius: 4px;
+    background-color:rgb(209, 16, 42);
+    color: white;
+    margin-right: 15px;
+     
+}
+
+.AlbumOptions {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;  
+    gap: 15px;              
+    width: 200px;
+    background-color: #fff;
+               
+}
+
+.AlbumOptions button {
+    flex-shrink: 0;
+    flex-grow: 0;
+    height: 25px;              
+            
+    border: none;
+    border-radius: 9999px;     
+    background-color: rgb(223, 223, 223);
+    color: rgb(204, 0, 0);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.AlbumFavorite{
+    display: flex;
+    flex-direction: row;
+     justify-content: center;
+      
+        align-items: center;
+    padding: 6px 15px;  
+}
+.AlbumFavorite svg{
+    
+     width: 14px;
+  
+     padding-right: 2px;
+    
+     fill:  rgb(204, 0, 0);
+}
+.AlbumSettings {
+     border-radius: 50%;  
+    display: flex;
+    justify-content: center;
+      
+        align-items: center;
+}
+.AlbumSettings svg { 
+    
+     width: 20px;
+  height: 20px;
+    fill:  rgb(204, 0, 0);
+   
+}
+
+
+.AlbumSectionSongs{
+    height: 100%;
+    background-color: rgb(255, 255, 255);
+}
+ 
+.songStripMain{
+    background-color: rgba(248, 248, 248, 0.699);
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    border-radius: 5px;
+    padding: 4px 0px 4px 0px;
+}
+
+.songNumber{
+    display: flex;
+    align-items: center;
+    padding: 0px 15px;
+    color: iheret;
+}
+.songDetailsStrip{
+
+    display: flex;
+    flex-direction: column;
+    padding: 7px 0px 7px 0px;
+    box-sizing: border-box;
+    gap: 1px;
+    position: relative;
+}
+ 
+.songNameStrip {
+    line-height: 1;
+    font-size:14px;
+  font-weight: 500;
+  padding: 0;          
+  margin: 0;          
+   
+}
+.songArtistStrip{
+    line-height: 1.2;
+    font-size:14px;
+     padding: 0;          
+    margin: 0; 
+    font-weight: 300;
+    color: inheret;      
+}
+.duration{
+       position: absolute;
+    top:50%;
+    transform: translateY(-50%);
+     
+    
+    right: 30px;
+}
+.even{
+    background-color: #e7e7e700;
+      
+}
+.songButton:hover{
+    background-color: #e7e7e7;
+}
+ 
+ 
+.stripActive, .stripActive.songButton:hover{
+    background-color: rgb(204, 0, 27);
+    color:white;
+}
+
+
+
+
+.contentBox{
+     
+}
+.ActiveTab{
+    background-color: rgb(228, 228, 228);
+}

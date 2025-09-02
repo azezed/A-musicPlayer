@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music- Web Player</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+
+
+</head>
+<body>
+    <div class="sideBAR">
+     <div class="sidebar">
+            <div class="logo"><i class="fa-solid fa-music"></i>Music</div>
+            <div class="searchBar"> 
+             <div class="searchIcon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            
+                <input  type="text" placeholder="Search"> </input>
+                <i class="s2"><i class="fa-solid fa-xmark "></i></i>
+         </div>    
+       
+            <div class="nav">
+             <button id="home"class="navItem" 
+                        onclick=" showPage('AlbumSelector'); activeTab('home')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M304 70.1C313.1 61.9 326.9 61.9 336 70.1L568 278.1C577.9 286.9 578.7 302.1 569.8 312C560.9 321.9 545.8 322.7 535.9 313.8L527.9 306.6L527.9 511.9C527.9 547.2 499.2 575.9 463.9 575.9L175.9 575.9C140.6 575.9 111.9 547.2 111.9 511.9L111.9 306.6L103.9 313.8C94 322.6 78.9 321.8 70 312C61.1 302.2 62 287 71.8 278.1L304 70.1zM320 120.2L160 263.7L160 512C160 520.8 167.2 528 176 528L224 528L224 424C224 384.2 256.2 352 296 352L344 352C383.8 352 416 384.2 416 424L416 528L464 528C472.8 528 480 520.8 480 512L480 263.7L320 120.3zM272 528L368 528L368 424C368 410.7 357.3 400 344 400L296 400C282.7 400 272 410.7 272 424L272 528z"/></svg>Home</button>
+             <button id="new" class="navItem"
+                        onclick=" showPage('newPage'); activeTab('new')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M320.1 32C329.1 32 337.4 37.1 341.5 45.1L415 189.3L574.9 214.7C583.8 216.1 591.2 222.4 594 231C596.8 239.6 594.5 249 588.2 255.4L473.7 369.9L499 529.8C500.4 538.7 496.7 547.7 489.4 553C482.1 558.3 472.4 559.1 464.4 555L320.1 481.6L175.8 555C167.8 559.1 158.1 558.3 150.8 553C143.5 547.7 139.8 538.8 141.2 529.8L166.4 369.9L52 255.4C45.6 249 43.4 239.6 46.2 231C49 222.4 56.3 216.1 65.3 214.7L225.2 189.3L298.8 45.1C302.9 37.1 311.2 32 320.2 32zM320.1 108.8L262.3 222C258.8 228.8 252.3 233.6 244.7 234.8L119.2 254.8L209 344.7C214.4 350.1 216.9 357.8 215.7 365.4L195.9 490.9L309.2 433.3C316 429.8 324.1 429.8 331 433.3L444.3 490.9L424.5 365.4C423.3 357.8 425.8 350.1 431.2 344.7L521 254.8L395.5 234.8C387.9 233.6 381.4 228.8 377.9 222L320.1 108.8z"/></svg>New</button>
+             <button id="radio" class="navItem"
+                        onclick=" showPage('radioPage'); activeTab('radio')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M119.9 75.5C108.6 68.6 93.8 72.3 86.9 83.6C62.1 124.6 47.9 172.7 47.9 224C47.9 275.3 62.1 323.4 86.9 364.4C93.8 375.7 108.5 379.4 119.9 372.5C131.3 365.6 134.9 350.9 128 339.5C107.7 305.9 96 266.3 96 224C96 181.7 107.7 142.1 128.1 108.4C135 97.1 131.3 82.3 120 75.4zM520 75.5C508.7 82.4 505 97.1 511.9 108.5C532.3 142.2 544 181.8 544 224.1C544 266.4 532.3 306 511.9 339.7C505 351 508.7 365.8 520 372.7C531.3 379.6 546.1 375.9 553 364.6C577.8 323.6 592 275.5 592 224.2C592 172.9 577.8 124.6 553 83.6C546.1 72.3 531.4 68.6 520 75.5zM352 279.4C371.1 268.3 384 247.7 384 224C384 188.7 355.3 160 320 160C284.7 160 256 188.7 256 224C256 247.7 268.9 268.4 288 279.4L288 544C288 561.7 302.3 576 320 576C337.7 576 352 561.7 352 544L352 279.4zM212.2 155C219.4 143.8 216.1 129 205 121.8C193.9 114.6 179 117.9 171.8 129C154.2 156.4 144 189 144 224C144 259 154.2 291.6 171.8 319C179 330.2 193.8 333.4 205 326.2C216.2 319 219.4 304.2 212.2 293C199.4 273.1 192 249.4 192 224C192 198.6 199.4 174.9 212.2 155zM468.2 129C461 117.8 446.2 114.6 435 121.8C423.8 129 420.6 143.8 427.8 155C440.6 174.9 448 198.6 448 224C448 249.4 440.6 273.1 427.8 293C420.6 304.2 423.9 319 435 326.2C446.1 333.4 461 330.1 468.2 319C485.8 291.6 496 259 496 224C496 189 485.8 156.4 468.2 129z"/></svg>Radio</button>
+            <button id="library" class="navItem  "
+                        onclick=" showPage('libraryPage'); activeTab('library')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M480 160L480 288L352 288L352 160L480 160zM480 352L480 480L352 480L352 352L480 352zM288 288L160 288L160 160L288 160L288 288zM160 352L288 352L288 480L160 480L160 352zM160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96z"/></svg>Library</button>
+         </div>
+  
+        </div>
+        <div class="profileArea">
+            <div class="navItemprofilePic">
+                 
+            </div>
+             <button class="navItemprofile">Profile</button>
+          
+        </div>
+    </div>
+    <div class="main">
+        <div class="topBar">
+            <div class="songControls">
+                <div class="songPlayback">
+                    <div  class="shuffle controlButton "><i class="fa-solid fa-shuffle"></i></i></div>
+                    <div class="previous controlButton "><i class="fa-solid fa-backward"></i></div>
+                    <div onclick="playSong()" class="play controlButton"><i class="fa-solid fa-play"></i></div>
+                    <div onclick="pauseSong()" class="pause controlButton hiddenButton"><i class="fa-solid fa-pause"></i></div>
+                    <div class="next controlButton "><i class="fa-solid fa-forward"></i></div>
+                    <div class="loop controlButton"><i class="fa-solid fa-repeat"></i></div>
+                </div>    
+            </div>
+
+            <div class="songControls">
+                <div class="songInfo">  
+                    <div class="songCover">
+                        <img src="covers/default.png" alt="CurrentSongCover">
+                    </div>
+                    
+                    <div class="sideBorder"></div>
+                        
+                    
+                    <div class="songDetails">
+                            <div class="songName name">Song</div>
+                            <div class="songArtist name">Artist</div>
+                            <div class="divider">
+                                <div class="currentTime">0:00</div>
+                                <div class="totalTime">99:99</div>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progressFill"> </div>
+                                <div class="progressHead"></div>                                 
+                            </div> 
+                    </div>
+                    
+
+                   
+                    
+                       
+                </div>
+            </div>
+           
+            <div class="songControls">
+                <div class="volume">
+                    <div class="controlButton volumeButton"><i class="fa-solid fa-volume-high"></i></div>
+                    <div class="volumeBar"> 
+                        <div class="volumeLevel"></div>
+                        <div class="volumeHead"></div>
+                    </div>
+                   
+                </div>
+            </div>
+            <div class="songControls">
+                
+                <button class="signin" onclick="ShowSignIn()"><i class="fa-solid fa-user"></i>Sign In</button>
+                     
+            </div>
+        </div>
+
+
+
+         
+   
+
+       <!--ALBUM SELECTOR-->
+    <div class="content"> 
+        <div id="AlbumSelector"class="AlbumSelector contentBox">
+            <div  class="AlbumContainer" onclick="showAlbum('astroworld')">
+                <div class="AlbumCoverBig"  style=" background-image: url(covers/astroworld.jpg)"></div>
+                <div class="AlbumContainerText" style="display: flex; flex-direction: column;">
+                    <span style="line-height: 2; font-size: 16x; font-weight:600; color: rgb(75, 75, 75);">ASTROWORLD</span>
+                    <span style="line-height: 0; font-size: 14px; color: grey;">Travis Scott</span>
+                </div>
+                 </div>
+            <div  class="AlbumContainer" onclick="showAlbum('westilldonttrustyou')">
+                <div class="AlbumCoverBig"  style=" background-image: url(covers/we-still-dont-trust-you.png)"></div>
+                <div class="AlbumContainerText" style="display: flex; flex-direction: column;">
+                    <span style="line-height: 2; font-size: 16x; font-weight:600; color: rgb(75, 75, 75);">WE STILL DON'T TRUST YOU
+</span>
+                    <span style="line-height: 0; font-size: 14px; color: grey;">Future, Metro Boomin</span>
+                </div>
+                 </div>
+            <div  class="AlbumContainer" onclick="showAlbum('lyfestyle')">
+                <div class="AlbumCoverBig"  style=" background-image: url(covers/lyfestyle.jpg )"></div>
+                <div class="AlbumContainerText" style="display: flex; flex-direction: column;">
+                    <span style="line-height: 2; font-size: 16x; font-weight:600; color: rgb(75, 75, 75);">LYFESTYLE</span>
+                    <span style="line-height: 0; font-size: 14px; color: grey;">Yeat</span>
+                </div>
+                 </div>          
+            <div  class="AlbumContainer" onclick="showAlbum('2093')">
+                <div class="AlbumCoverBig"  style=" background-image: url(covers/2093.png )"></div>
+                <div class="AlbumContainerText" style="display: flex; flex-direction: column;">
+                    <span style="line-height: 2; font-size: 16x; font-weight:600; color: rgb(75, 75, 75);">2093</span>
+                    <span style="line-height: 0; font-size: 14px; color: grey;">Yeat</span>
+                </div>
+                 </div>
+            <div  class="AlbumContainer" onclick="showAlbum('ineverlikedyou')">
+                <div class="AlbumCoverBig"  style=" background-image: url(covers/i-never-liked-you.jpg )"></div>
+                <div class="AlbumContainerText" style="display: flex; flex-direction: column;">
+                    <span style="line-height: 2; font-size: 16x; font-weight:600; color: rgb(75, 75, 75);">I NEVER LIKED YOU</span>
+                    <span style="line-height: 0; font-size: 14px; color: grey;">Future</span>
+                </div>
+                 </div>
+        </div>
+<!--ALBUM 1-->        
+        <div id="astroworld" class="AlbumSectionMaster hidden contentBox">
+            <div class="AlbumSectionTop" > 
+
+                <div class="AlbumCoverBig" style=" background-image: url(covers/astroworld.jpg)"> </div>
+
+                
+                <div class="AlbumInfoMain">
+                            <h1 class="album-title">
+                                ASTROWORLD
+                                <span class="explicit">E</span>
+                                </h1>
+                            <div class="album-artists">Travis Scott</div>
+                            <div class="album-meta">hip-hop/rap · 2018</div>
+                            <div class="album-description">
+                                Description...
+                            <span class="more">MORE</span>
+                            </div>
+                    
+                    
+                    <div class="AlbumControls">
+                         <button class="AlbumControlsPlay">Play</button>
+                          <button class="AlbumControlsShuffle">Shuffle</button>
+                    </div>
+                </div>
+
+                
+                <div class="AlbumOptions"> 
+                     <button class="AlbumFavorite"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>Add</button>
+                      <button class="AlbumSettings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M96 320C96 289.1 121.1 264 152 264C182.9 264 208 289.1 208 320C208 350.9 182.9 376 152 376C121.1 376 96 350.9 96 320zM264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320zM488 264C518.9 264 544 289.1 544 320C544 350.9 518.9 376 488 376C457.1 376 432 350.9 432 320C432 289.1 457.1 264 488 264z"/></svg></button>
+                </div>
+
+            </div>
+
+            <div class="AlbumSectionSongs">
+                    <p style="margin:0px 0px 12px 0px; font-weight: 600; color: grey; font-size: 13px;">Songs</p>
+                <div onclick="playThis(this, 0)" class="songStripMain songButton">     
+                     <div class="songNumber activeSongText">1</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip ">STARGAZING</div>
+                          <div class="songArtistStrip  ">Travis Scott</div>
+                        
+                        </div>  
+                          <div class="duration"> </div> 
+                    </div>
+                <div onclick="playThis(this, 1)" class="songStripMain songButton even  ">     
+                     <div class="songNumber">2</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">CAROUSEL</div>
+                          <div class="songArtistStrip">Travis Scott</div>
+                          
+                        </div>   
+                        <div class="duration"> </div> 
+                    </div> 
+                <div onclick="playThis(this, 2)" class="songStripMain songButton">     
+                     <div class="songNumber">3</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">SICKO MODE</div>
+                          <div class="songArtistStrip">Travis Scott</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                    </div> 
+                <div onclick="playThis(this, 3)" class="songStripMain even songButton">     
+                     <div class="songNumber">4</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">R.I.P SCREW</div>
+                          <div class="songArtistStrip">Travis Scott</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                    </div>     
+                 <div onclick="playThis(this, 4)" class="songStripMain songButton">     
+                     <div class="songNumber">5</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">STOP TRYING TO BE GOD</div>
+                          <div class="songArtistStrip">Travis Scott</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                    </div> 
+            </div>                    
+        </div>   
+<!--ALBUM 2-->
+        <div id="westilldonttrustyou" class="AlbumSectionMaster hidden contentBox">
+            <div class="AlbumSectionTop" > 
+                <div class="AlbumCoverBig" style=" background-image: url(covers/we-still-dont-trust-you.png)"> </div>
+                <div class="AlbumInfoMain">
+                            <h1 class="album-title">
+                                WE STILL DON'T TRUST YOU
+                                <span class="explicit">E</span>
+                                </h1>
+                            <div class="album-artists">Future, Metro Boomin</div>
+                            <div class="album-meta">Hip-hop/rap · 2024</div>
+                            <div class="album-description">
+                                Description...
+                            <span class="more">MORE</span>
+                            </div>                        
+                    <div class="AlbumControls">
+                         <button class="AlbumControlsPlay">Play</button>
+                          <button class="AlbumControlsShuffle">Shuffle</button>
+                    </div>
+                </div>                
+                <div class="AlbumOptions"> 
+                     <button class="AlbumFavorite"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>Add</button>
+                      <button class="AlbumSettings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M96 320C96 289.1 121.1 264 152 264C182.9 264 208 289.1 208 320C208 350.9 182.9 376 152 376C121.1 376 96 350.9 96 320zM264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320zM488 264C518.9 264 544 289.1 544 320C544 350.9 518.9 376 488 376C457.1 376 432 350.9 432 320C432 289.1 457.1 264 488 264z"/></svg></button>
+                </div>
+            </div>
+            <div class="AlbumSectionSongs">
+                    <p style="margin:0px 0px 12px 0px; font-weight: 600; color: grey; font-size: 13px;">Songs</p>
+                <div onclick="playThis(this, 5)" class="songStripMain songButton  ">     
+                     <div class="songNumber activeSongText">1</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip ">We Still Don't Trust You</div>
+                          <div class="songArtistStrip  ">Future, Metro Boomin, The Weeknd</div>                        
+                        </div>  
+                          <div class="duration"> </div> 
+                </div>
+                <div onclick="playThis(this, 6)" class="songStripMain songButton even ">     
+                     <div class="songNumber">2</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">Drink N Dance</div>
+                          <div class="songArtistStrip">Future, Metro Boomin</div>                          
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 7)" class="songStripMain songButton">     
+                     <div class="songNumber">3</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">Out Of My Hands</div>
+                          <div class="songArtistStrip">Future, Metro Boomin</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 8)" class="songStripMain even songButton">     
+                     <div class="songNumber">4</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">Jealous</div>
+                          <div class="songArtistStrip">Future, Metro Boomin</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div>     
+                 <div onclick="playThis(this, 9)" class="songStripMain songButton">     
+                     <div class="songNumber">5</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">This Sunday</div>
+                          <div class="songArtistStrip">Future, Metro Boomin</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+            </div>
+        </div>
+<!--ALBUM 3-->
+        <div id="lyfestyle" class="AlbumSectionMaster hidden contentBox">
+            <div class="AlbumSectionTop" > 
+                <div class="AlbumCoverBig" style=" background-image: url(covers/lyfestyle.jpg )"> </div>
+                <div class="AlbumInfoMain">
+                            <h1 class="album-title">
+                                LYFESTYLE
+                                <span class="explicit">E</span>
+                                </h1>
+                            <div class="album-artists">Yeat</div>
+                            <div class="album-meta">hip-hop/rap · 2024</div>
+                            <div class="album-description">
+                                Description...
+                            <span class="more">MORE</span>
+                            </div>                        
+                    <div class="AlbumControls">
+                         <button class="AlbumControlsPlay">Play</button>
+                          <button class="AlbumControlsShuffle">Shuffle</button>
+                    </div>
+                </div>                
+                <div class="AlbumOptions"> 
+                     <button class="AlbumFavorite"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>Add</button>
+                      <button class="AlbumSettings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M96 320C96 289.1 121.1 264 152 264C182.9 264 208 289.1 208 320C208 350.9 182.9 376 152 376C121.1 376 96 350.9 96 320zM264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320zM488 264C518.9 264 544 289.1 544 320C544 350.9 518.9 376 488 376C457.1 376 432 350.9 432 320C432 289.1 457.1 264 488 264z"/></svg></button>
+                </div>
+            </div>
+            <div class="AlbumSectionSongs">
+                    <p style="margin:0px 0px 12px 0px; font-weight: 600; color: grey; font-size: 13px;">Songs</p>
+                <div onclick="playThis(this, 10)" class="songStripMain songButton  ">     
+                     <div class="songNumber activeSongText">1</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip ">GEEK TIMË</div>
+                          <div class="songArtistStrip  ">Yeat</div>                        
+                        </div>  
+                          <div class="duration"> </div> 
+                </div>
+                <div onclick="playThis(this, 11)" class="songStripMain songButton even ">     
+                     <div class="songNumber">2</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">STFU</div>
+                          <div class="songArtistStrip">Yeat</div>                          
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 12)" class="songStripMain songButton">     
+                     <div class="songNumber">3</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">THEY TELL MË</div>
+                          <div class="songArtistStrip">Yeat</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 13)" class="songStripMain even songButton">     
+                     <div class="songNumber">4</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">HEARD OF MË</div>
+                          <div class="songArtistStrip">Yeat</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div>     
+                 <div onclick="playThis(this, 14)" class="songStripMain songButton">     
+                     <div class="songNumber">5</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">SPEEDBALL</div>
+                          <div class="songArtistStrip">Yeat</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+            </div>
+        </div>   
+<!--ALBUM 4-->
+        <div id="2093" class="AlbumSectionMaster hidden contentBox">
+            <div class="AlbumSectionTop" > 
+                <div class="AlbumCoverBig" style=" background-image: url(covers/2093.png)"> </div>
+                <div class="AlbumInfoMain">
+                            <h1 class="album-title">
+                                2093
+                                <span class="explicit">E</span>
+                                </h1>
+                            <div class="album-artists">Yeat</div>
+                            <div class="album-meta">hip-hop/rap · 2024</div>
+                            <div class="album-description">
+                                Description...
+                            <span class="more">MORE</span>
+                            </div>                        
+                    <div class="AlbumControls">
+                         <button class="AlbumControlsPlay">Play</button>
+                          <button class="AlbumControlsShuffle">Shuffle</button>
+                    </div>
+                </div>                
+                <div class="AlbumOptions"> 
+                     <button class="AlbumFavorite"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>Add</button>
+                      <button class="AlbumSettings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M96 320C96 289.1 121.1 264 152 264C182.9 264 208 289.1 208 320C208 350.9 182.9 376 152 376C121.1 376 96 350.9 96 320zM264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320zM488 264C518.9 264 544 289.1 544 320C544 350.9 518.9 376 488 376C457.1 376 432 350.9 432 320C432 289.1 457.1 264 488 264z"/></svg></button>
+                </div>
+            </div>
+            <div class="AlbumSectionSongs">
+                    <p style="margin:0px 0px 12px 0px; font-weight: 600; color: grey; font-size: 13px;">Songs</p>
+                <div onclick="playThis(this, 15)" class="songStripMain songButton  ">     
+                     <div class="songNumber activeSongText">1</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip ">Psycho CEO</div>
+                          <div class="songArtistStrip  ">Yeat</div>                        
+                        </div>  
+                          <div class="duration"> </div> 
+                </div>
+                <div onclick="playThis(this, 16)" class="songStripMain songButton even ">     
+                     <div class="songNumber">2</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">Power Trip</div>
+                          <div class="songArtistStrip">Yeat</div>                          
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 17)" class="songStripMain songButton">     
+                     <div class="songNumber">3</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">Breathe</div>
+                          <div class="songArtistStrip">Yeat</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 18)" class="songStripMain even songButton">     
+                     <div class="songNumber">4</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">More</div>
+                          <div class="songArtistStrip">Yeat</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div>     
+                 <div onclick="playThis(this, 19)" class="songStripMain songButton">     
+                     <div class="songNumber">5</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">Bought The Earth</div>
+                          <div class="songArtistStrip">Yeat</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+            </div>
+        </div>         
+<!--ALBUM 5-->
+        <div id="ineverlikedyou" class="AlbumSectionMaster hidden contentBox">
+            <div class="AlbumSectionTop" > 
+                <div class="AlbumCoverBig" style=" background-image: url(covers/i-never-liked-you.jpg)"> </div>
+                <div class="AlbumInfoMain">
+                            <h1 class="album-title">
+                                I NEVER LIKED YOU
+                                <span class="explicit">E</span>
+                                </h1>
+                            <div class="album-artists">Future</div>
+                            <div class="album-meta">hip-hop/rap · 2022</div>
+                            <div class="album-description">
+                                Description...
+                            <span class="more">MORE</span>
+                            </div>                        
+                    <div class="AlbumControls">
+                         <button class="AlbumControlsPlay">Play</button>
+                          <button class="AlbumControlsShuffle">Shuffle</button>
+                    </div>
+                </div>                
+                <div class="AlbumOptions"> 
+                     <button class="AlbumFavorite"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>Add</button>
+                      <button class="AlbumSettings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M96 320C96 289.1 121.1 264 152 264C182.9 264 208 289.1 208 320C208 350.9 182.9 376 152 376C121.1 376 96 350.9 96 320zM264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320zM488 264C518.9 264 544 289.1 544 320C544 350.9 518.9 376 488 376C457.1 376 432 350.9 432 320C432 289.1 457.1 264 488 264z"/></svg></button>
+                </div>
+            </div>
+            <div class="AlbumSectionSongs">
+                    <p style="margin:0px 0px 12px 0px; font-weight: 600; color: grey; font-size: 13px;">Songs</p>
+                <div onclick="playThis(this, 20)" class="songStripMain songButton  ">     
+                     <div class="songNumber activeSongText">1</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip ">712PM</div>
+                          <div class="songArtistStrip  ">Future</div>                        
+                        </div>  
+                          <div class="duration"> </div> 
+                </div>
+                <div onclick="playThis(this, 21)" class="songStripMain songButton even ">     
+                     <div class="songNumber">2</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">I'M DAT N****</div>
+                          <div class="songArtistStrip">Future</div>                          
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 22)" class="songStripMain songButton">     
+                     <div class="songNumber">3</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">KEEP IT BURNING (feat. Kanye West)</div>
+                          <div class="songArtistStrip">Future</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+                <div onclick="playThis(this, 23)" class="songStripMain even songButton">     
+                     <div class="songNumber">4</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">FOR A NUT (feat. Gunna & Young Thug)</div>
+                          <div class="songArtistStrip">Future</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div>     
+                 <div onclick="playThis(this, 24)" class="songStripMain songButton">     
+                     <div class="songNumber">5</div>
+                      <div class="songDetailsStrip">   
+                           <div class="songNameStrip">PUFFIN ON ZOOTIEZ</div>
+                          <div class="songArtistStrip">Future</div>
+                        </div>   
+                        <div class="duration"> </div> 
+                </div> 
+            </div>
+        </div>     
+
+
+    
+    <!--<div class="content" id="results"></div>-->           
+    <!--<div class="content" id="radio"></div>-->
+    </div>
+    
+
+
+<script src="song.js"></script>
+    
+<audio id="audioPlayer" ></audio>
+<script src="script.js"></script>
+</body>
+</html>
